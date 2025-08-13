@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>منصة سرد التراث</title>
+<style>
+    /* --- Reset بسيط --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f9f8f3, #e4dfd0);
+      color: #3e2f1c;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    /* --- تسجيل الدخول المحسن --- */
+    #login-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f3efe3;
+    }
+
+    .login-container {
+      max-width: 420px;
+      width: 90%;
+      padding: 25px 30px;
+      background-color: #fff8e6;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .login-container h1 {
+      font-family: 'Amiri', serif;
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #5a4d23;
+    }
+
+    .login-container p.description {
+      font-size: 14px;
+      color: #6b5e3b;
+      margin-bottom: 20px;
+    }
+
+    .login-container input[type="text"],
+    .login-container input[type="password"],
+    .login-container input[type="email"] {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: 1.8px solid #d6c7a9;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .login-container input:focus {
+      border-color: #b9985a;
+      outline: none;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 14px;
+      background-color: #b9985a;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-container button:hover {
+      background-color: #8f7a3c;
+    }
+
+    .login-container .link-btn {
+      background-color: transparent;
+      color: #b9985a;
+      border: none;
+      margin-top: 15px;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 8px;
+    }
+
+    .login-container .link-btn:hover {
+      color: #8f7a3c;
+    }
+
+    .login-container .logout-btn {
+      background-color: #dc3545;
+      margin-top: 20px;
+    }
+
+    .login-container .logout-btn:hover {
+      background-color: #b02a37;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* --- الصفحة الرئيسية --- */
+    #main-page {
+      display: none;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding-top: 70px;
+      padding-bottom: 60px;
+    }
+
+    /* --- الهيدر --- */
+    header {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      height: 60px;
+      background-color: #b9985a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+      font-family: 'Amiri', serif;
+      color: #3e2f1c;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    #logout-btn {
+      background: none;
+      border: 1.5px solid #3e2f1c;
+      color: #3e2f1c;
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #logout-btn:hover {
+      background-color: #3e2f1c;
+      color: #fff8e6;
+    }
+
+    /* --- تبويبات الهيدر --- */
+    #top-tabs {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    #top-tabs button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      color: #3e2f1c;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #top-tabs button.active,
+    #top-tabs button:hover {
+      background-color: #8f7a3c;
+      color: #fff;
+    }
+
+    /* --- التراث الطبيعي والثقافي --- */
+    #heritage-types {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 50px auto 30px;
+      max-width: 650px;
+      transition: opacity 0.3s ease;
+    }
+
+    #heritage-types.hidden {
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    #heritage-types .icon-box {
+      background-color: #fff8e6;
+      border: 2px solid #d6c7a9;
+      border-radius: 14px;
+      width: 170px;
+      padding: 25px 15px;
+      font-size: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      user-select: none;
+      transition: box-shadow 0.3s ease;
+    }
+
+    #heritage-types .icon-box:hover {
+      box-shadow: 0 8px 16px rgba(185, 157, 66, 0.5);
+    }
+
+    /* --- الشريط الجانبي --- */
+    #sidebar {
+      position: fixed;
+      top: 60px;
+      right: 0;
+      width: 240px;
+      height: calc(100vh - 60px);
+      background-color: rgba(62, 47, 28, 0.85);
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: -4px 0 12px rgba(0,0,0,0.15);
+      overflow-y: auto;
+      z-index: 900;
+    }
+
+    #sidebar .icon-box {
+      color: #f0e9d2;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 14px 20px;
+      border-radius: 0 20px 20px 0;
+      cursor: pointer;
+      user-select: none;
+      background-color: transparent;
+      transition: background-color 0.3s, transform 0.2s;
+      text-align: right;
+    }
+
+    #sidebar .icon-box:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      transform: scale(1.07);
+    }
+
+    /* --- المحتوى الداخلي --- */
+    .details {
+      max-width: 700px;
+      margin: 30px auto;
+      background-color: #fff8e6;
+      border-radius: 14px;
+      padding: 25px 20px;
+      border: 2px solid #d6c7a9;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .details h3 {
+      font-family: 'Amiri', serif;
+      margin-bottom: 18px;
+      font-size: 24px;
+      color: #5a4d23;
+    }
+
+    .details p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #4b4331;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 15px;
+      color: #6b5e3b;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    textarea,
+    select {
+      padding: 12px;
+      font-size: 16px;
+      border: 1.8px solid #d6c7a9;
+      border-radius: 10px;
+      resize: vertical;
+      transition: border-color 0.3s;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    input[type="file"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #b9985a;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    button[type="submit"],
+    .details button {
+      background-color: #b9985a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+      width: fit-content;
+      align-self: flex-start;
+    }
+
+    button[type="submit"]:hover,
+    .details button:hover {
+      background-color: #8f7a3c;
+    }
+
+    /* زر العودة */
+  
+.back-btn {
+  background-color: #b9985a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin: 0 auto 25px;
+  display: block;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.back-btn:hover {
+  background-color: #8f7a3c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
+
+.back-btn:active {
+  transform: translateY(0);
+}
+  
+
+    /* --- منشورات --- */
+    .post-feed {
+      margin-top: 25px;
+      max-width: 700px;
+      padding: 15px;
+      background-color: #fff8e6;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .post {
+      background: white;
+      border-radius: 10px;
+      border: 1.5px solid #d6c7a9;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .post .meta {
+      font-size: 0.85rem;
+      color: #817a66;
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    .post .content {
+      font-size: 1rem;
+      color: #4b4331;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    /* --- قسم التراث --- */
+   #heritageSection {
+  display: none;
+  max-width: 1000px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+#heritageForm {
+  grid-column: 1;
+}
+
+#heritagePosts {
+  grid-column: 2;
+  margin-top: 0;
+}
+
+.heritage-grid {
+  grid-column: 1 / span 2;
+}
+
+@media (max-width: 900px) {
+  #heritageSection {
+    grid-template-columns: 1fr;
+  }
+  
+  #heritageForm {
+    grid-column: 1;
+  }
+  
+  #heritagePosts {
+    grid-column: 1;
+  }
+  
+  .heritage-grid {
+    grid-column: 1;
+  }
+}
+    #heritageSectionTitle {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      color: #5a4d23;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #heritagePosts {
+      margin-top: 20px;
+    }
+
+
+
+
+
+
+
+.news-header {
+  background: linear-gradient(to right, rgba(214, 69, 69, 0.9), rgba(214, 69, 69, 0.7));
+  color: #fff;
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  padding: 8px 0;
+  border-radius: 8px 8px 0 0;
+  max-width: 960px;
+  margin: 0 auto;
+}
+#news-ticker {
+  max-width: 960px;
+  margin: 2cm auto 20px; /* مسافة أسفل الشريط */
+}
+#news-container {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.news-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  flex: 1;
+  position: relative;
+}
+.news-card.main { flex: 2; }
+.news-card.side { flex: 1; }
+.news-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+.news-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 6px;
+  font-family: 'Amiri', serif;
+  font-weight: bold;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+@media (max-width: 720px) {
+  #news-container { flex-direction: column; }
+  .news-card img { height: 140px; }
+  .news-card.main, .news-card.side { flex: 1; }
+}
+  .news-card img { height: 140px; }
+}
+
+
+
+    /* --- فوتر --- */
+    footer {
+      text-align: center;
+      padding: 15px 0;
+      background-color: #b9985a;
+      color: #3e2f1c;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      z-index: 900;
+    }
+
+    /* --- استجابة الشاشة --- */
+    @media (max-width: 900px) {
+      #sidebar {
+        display: none;
+      }
+
+      #heritage-types {
+        flex-direction: column;
+        gap: 25px;
+        max-width: 90vw;
+      }
+
+      #heritage-types .icon-box {
+        width: 90vw;
+        font-size: 1.2rem;
+      }
+
+      .details {
+        max-width: 90vw;
+        margin: 25px auto;
+      }
+
+      .post-feed {
+        max-width: 90vw;
+      }
+    }
+
+    /* أنماط جديدة للعناصر المضمنة */
+    .heritage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.heritage-item {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.heritage-item:hover {
+  transform: translateY(-5px);
+}
+
+.heritage-image-container {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.heritage-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.heritage-item:hover .heritage-image {
+  transform: scale(1.05);
+}
+
+.heritage-content {
+  padding: 15px;
+  flex-grow: 1;
+}
+
+.heritage-content h4 {
+  margin-bottom: 10px;
+  color: #5a4d23;
+  font-family: 'Amiri', serif;
+}
+
+.heritage-content p {
+  color: #4b4331;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.heritage-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  background: #b9985a;
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: auto;
+}
+    
+  
+.news-header,
+#news-ticker {
+  position: relative;
+  right: 1cm; /* تحريك 3 سم لليسار */
+}
+
+#ai-panel {
+  position: relative;
+}
+.ai-panel-close-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  z-index: 1000;
+}
+.ai-panel-close-btn:hover {
+  color: red;
+}
+
+#ai-panel, #raawi { position: relative; }
+.ai-panel-close-btn, .raawi-close-btn {
+  position: absolute; top: 5px; right: 5px;
+  background: transparent; border: none;
+  font-size: 20px; font-weight: bold; color: #333;
+  cursor: pointer; z-index: 9999;
+}
+.ai-panel-close-btn:hover, .raawi-close-btn:hover { color: red; }
+
+/* Media list styles */
+#media-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.media-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+.media-thumb {
+  width: 60px; height: 60px; object-fit: cover; border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+.media-info { display: flex; flex-direction: column; }
+.media-meta { font-size: 12px; color: #666; }
+
+/* تكبير حجم الردود */
+.media-item {
+    font-size: 1.2em;
+    padding: 12px;
+}
+.media-meta {
+    font-size: 0.9em;
+}
+.media-desc {
+    font-size: 0.9em;
+    color: #333;
+    margin-top: 4px;
+}
+
+/* تصميم المنشورات */
+.media-item {
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex-direction: row;
+}
+.media-thumb {
+    width: 80px; height: 80px;
+}
+.media-info strong {
+    font-size: 1.1em;
+}
+.media-meta {
+    font-size: 0.9em;
+    color: #666;
+}
+.media-desc {
+    font-size: 0.95em;
+    margin-top: 5px;
+    color: #333;
+}
+.media-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 10px;
+}
+.media-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #007BFF;
+}
+.media-comments {
+    margin-top: 8px;
+    border-top: 1px solid #ddd;
+    padding-top: 5px;
+}
+.comment {
+    font-size: 0.85em;
+    margin-bottom: 3px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<!-- صفحة تسجيل الدخول المحسنة -->
+<div id="login-page">
+<!-- تسجيل الدخول -->
+<div class="login-container" id="loginForm">
+<h1>تسجيل الدخول</h1>
+<input id="loginUsername" placeholder="اسم المستخدم" type="text"/>
+<input id="loginPassword" placeholder="كلمة المرور" type="password"/>
+<button onclick="handleLogin()">دخول</button>
+<button class="link-btn" onclick="showRegister()">إنشاء حساب جديد</button>
+<button class="link-btn" onclick="skipLogin()">تخطي تسجيل الدخول</button>
+</div>
+<!-- إنشاء حساب -->
+<div class="login-container hidden" id="registerForm">
+<h1>إنشاء حساب</h1>
+<p class="description">املأ البيانات التالية لإنشاء حسابك في منصة سرد التراث</p>
+<input id="regUsername" placeholder="اسم المستخدم" type="text"/>
+<input id="regEmail" placeholder="البريد الإلكتروني" type="email"/>
+<input id="regPassword" placeholder="كلمة المرور" type="password"/>
+<input id="confirmPassword" placeholder="تأكيد كلمة المرور" type="password"/>
+<button onclick="handleRegister()">إنشاء الحساب</button>
+<button class="link-btn" onclick="showLogin()">عودة لتسجيل الدخول</button>
+</div>
+</div>
+<!-- الصفحة الرئيسية -->
+<div id="main-page">
+<header>
+<h1>منصة سرد التراث</h1>
+<nav id="top-tabs">
+<button class="active" id="tab-home" onclick="showTab('home')">الصفحة الرئيسية</button>
+<button id="tab-about" onclick="showTab('about')">من نحن</button>
+<button id="tab-contact" onclick="showTab('contact')">التواصل الاجتماعي</button>
+</nav>
+<button id="logout-btn" onclick="handleLogout()" title="تسجيل خروج">خروج</button>
+</header>
+<!-- التراث الطبيعي والثقافي -->
+<div id="heritage-types">
+<div class="icon-box" data-type="طبيعي">🌿 تراث طبيعي</div>
+<div class="icon-box" data-type="ثقافي">🏺 تراث ثقافي</div>
+</div>
+<!-- شريط الأخبار -->
+<div class="news-header">أهم الأخبار التراثية</div>
+<div id="news-ticker" style="display:none;">
+<div id="news-container">
+<div class="news-card side">
+<img alt="صورة الخبر" src=""/>
+<div class="news-text"></div>
+</div>
+<div class="news-card main">
+<img alt="صورة الخبر" src=""/>
+<div class="news-text"></div>
+</div>
+<div class="news-card">
+<img alt="صورة الخبر" src=""/>
+<div class="news-text"></div>
+</div>
+</div>
+</div>
+<!-- قسم إضافة التراث -->
+<div id="heritageSection">
+<button class="back-btn" onclick="backToHome()">← العودة للصفحة الرئيسية</button>
+<!-- هذا سيظهر في العمود الأول -->
+<div>
+<h3 id="heritageSectionTitle">إضافة تراث</h3>
+<form class="details" id="heritageForm" onsubmit="submitHeritage(event)">
+<label for="heritage-content">وصف التراث</label>
+<textarea id="heritage-content" required=""></textarea>
+<label for="heritage-media">صورة أو فيديو (اختياري)</label>
+<input accept="image/*,video/*" id="heritage-media" type="file"/>
+<button type="submit">حفظ</button>
+</form>
+</div>
+<!-- هذا سيظهر في العمود الثاني -->
+<div class="post-feed" id="heritagePosts"></div>
+<!-- هذا سيظهر في الصف الثاني ممتداً على العمودين -->
+<div class="heritage-grid" id="embeddedHeritageGrid"></div>
+</div>
+<!-- المحتويات المختلفة -->
+<div class="details" id="about" style="display:none;">
+<h3>من نحن</h3>
+<p>
+        فريق <strong>سرد التراث</strong> هو مجموعة من طلاب جامعة البلقاء التطبيقية، يسعون بجد لتوثيق تراثنا العريق والحفاظ على موروثنا الثقافي والطبيعي بكل فخر واعتزاز.<br/><br/>
+        أعضاء الفريق:<br/>
+        - لجين الحوارات<br/>
+        - نور نهنوش<br/>
+        - بيان سلهب<br/><br/>
+        نؤمن بأن التراث هو الجسر الذي يربط الماضي بالحاضر، ونعمل بشغف لتوثيقه بأساليب حديثة تلهم الأجيال القادمة.
+      </p>
+</div>
+<div class="details" id="contact" style="display:none;">
+<h3>التواصل الاجتماعي</h3>
+<p>
+        تابعونا على وسائل التواصل الاجتماعي للحفاظ على التراث والتواصل معنا:<br/>
+<a href="https://www.instagram.com/sard_alturath/" rel="noopener" style="color:#b9985a; text-decoration:underline;" target="_blank">إنستغرام</a><br/>
+<a href="https://www.facebook.com" rel="noopener" style="color:#b9985a; text-decoration:underline;" target="_blank">فيسبوك</a>
+</p>
+</div>
+<!-- الشريط الجانبي -->
+<div id="sidebar">
+<div class="icon-box" onclick="showDetail('audioVideo')">🎤 نشر صوتي ومرئي</div>
+<div class="icon-box" onclick="showDetail('write')">📝 كتابة تراثية</div>
+<div class="icon-box" onclick="showDetail('groupPost')">💬 نشر جماعي</div>
+<div class="icon-box" onclick="showDetail('volunteering')">🤝 أعمال تطوعية</div>
+<div class="icon-box" onclick="showDetail('map')">🗺 وثق مكان</div>
+<div class="icon-box" onclick="showDetail('heritageSite')">🏛 موقع تراثي</div>
+<div class="icon-box" onclick="showDetail('heritageSimulation')">🎮 محاكاة التراث</div>
+</div>
+<!-- تفاصيل الأقسام -->
+<div class="details" id="audioVideo" style="display:none;">
+<h3>نشر صوتي ومرئي</h3>
+<p>هنا يمكنك رفع أو تسجيل قصة صوتية أو فيديو تراثي.</p>
+<form onsubmit="return false;">
+<label for="media-type">اختر النوع</label>
+<select id="media-type" required="">
+<option value="">اختر</option>
+<option value="audio">تسجيل صوتي</option>
+<option value="video">رفع فيديو</option>
+</select>
+<label for="media-file">رفع الملف</label>
+<input accept="audio/*,video/*" id="media-file" required="" type="file"/>
+<label for="media-desc">وصف المقطع</label><textarea id="media-desc" placeholder="أدخل وصف المقطع..." rows="2"></textarea><button id="media-submit" type="submit">رفع</button>
+</form>
+<div class="media-list" id="media-list"></div></div>
+<div class="details" id="write" style="display:none;">
+<h3>كتابة تراثية</h3>
+<form id="writeForm" onsubmit="submitWrite(event)">
+<label for="write-type">نوع الكتابة</label>
+<select id="write-type" required="">
+<option value="">اختر النوع</option>
+<option value="أغاني تراثية">أغاني تراثية</option>
+<option value="وصفات طعام تقليدية">وصفات طعام تقليدية</option>
+<option value="قصص وعبر">قصص وعبر</option>
+<option value="زجل تراثي">زجل تراثي</option>
+<option value="أدب">أدب</option>
+<option value="نوع آخر">نوع آخر</option>
+</select>
+<label for="write-text">نص الكتابة</label>
+<textarea id="write-text" required=""></textarea>
+<button type="submit">نشر</button>
+</form>
+<div class="post-feed" id="write-feed" style="margin-top:16px;"></div>
+</div>
+<div class="details" id="groupPost" style="display:none;">
+<h3>نشر جماعي (بوستات)</h3>
+<form onsubmit="submitPost(event)">
+<label for="group-post-content">اكتب منشورك</label>
+<textarea id="group-post-content" required=""></textarea>
+<button type="submit">نشر</button>
+</form>
+<div class="post-feed" id="post-feed"></div>
+</div>
+<div class="details" id="volunteering" style="display:none;">
+<h3>أعمال تطوعية</h3>
+<p>شارك بأعمال تطوعية تدعم المجتمع والتراث.</p>
+<form onsubmit="return false;">
+<label for="volunteer-name">الاسم</label>
+<input id="volunteer-name" required="" type="text"/>
+<label for="volunteer-phone">رقم الهاتف</label>
+<input id="volunteer-phone" required="" type="text"/>
+<button onclick="alert('تم تسجيل رغبتك في التطوع، شكراً!');">إرسال</button>
+</form>
+</div>
+<div class="details" id="map" style="display:none;">
+<h3>وثق مكان</h3>
+<p>يمكنك إرسال إحداثيات المكان لتراثك هنا.</p>
+<form onsubmit="return false;">
+<label for="latitude">خط العرض (Latitude)</label>
+<input id="latitude" placeholder="مثال: 31.9454" required="" type="text"/>
+<label for="longitude">خط الطول (Longitude)</label>
+<input id="longitude" placeholder="مثال: 35.9284" required="" type="text"/>
+<button onclick="alert('تم استلام موقعك');">إرسال</button>
+</form>
+</div>
+<div class="details" id="heritageSite" style="display:none;">
+<h3>موقع تراثي</h3>
+<p>وصف وأخبار عن موقع تراثي معين.</p>
+<form onsubmit="return false;">
+<label for="site-name">اسم الموقع</label>
+<input id="site-name" required="" type="text"/>
+<label for="site-description">الوصف</label>
+<textarea id="site-description" required=""></textarea>
+<button onclick="alert('تم إرسال بيانات الموقع التراثي');">إرسال</button>
+</form>
+</div>
+</div>
+<div class="details" id="heritage-simulation-screen" style="display:none; text-align:center;"><h3>محاكاة التراث</h3>
+<audio id="petraNarration">
+  <source src="petra_narration.mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+<button id="playNarrationBtn" style="margin:10px 0; padding:8px 16px; font-size:16px; cursor:pointer;">
+▶ تشغيل الشرح
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("playNarrationBtn");
+    const audio = document.getElementById("petraNarration");
+    if (btn && audio) {
+        btn.addEventListener("click", () => {
+            audio.load();
+            audio.play().catch(err => {
+                alert("تشغيل الصوت يتطلب تفاعل مباشر مع الصفحة.");
+            });
+        });
+    }
+});
+</script>
+
+
+<div style="margin-top: 20px; text-align: center;">
+    <h3 style="color: #a00; font-weight: bold; font-size:20px;">
+        🪧 سيتم تطوير هذه القسم لاحقًا 🪧
+    </h3>
+    <p style="font-size:16px; line-height: 1.6; max-width: 700px; margin: 10px auto;">
+        يهدف إلى تقديم تجربة تفاعلية تُعيد إحياء الموروث الثقافي والطبيعي بأسلوب عصري ممتع،
+        من خلاله سيتمكن الزائر من اكتشاف العادات والتقاليد والحرف القديمة للمكان،
+        عبر محاكاة أو أنشطة تعليمية.
+    </p>
+</div>
+
+<iframe title="Al‑Khazneh (The Treasury), Petra, Jordan"
+        frameborder="0"
+        allowfullscreen
+        mozallowfullscreen="true"
+        webkitallowfullscreen="true"
+        allow="autoplay; fullscreen; xr-spatial-tracking"
+        xr-spatial-tracking
+        execution-while-out-of-viewport
+        execution-while-not-rendered
+        web-share
+        width="100%"
+        height="480"
+        src="https://sketchfab.com/models/33b7de00da1a4057a637824007ba73ad/embed">
+</iframe>
+<button class="back-btn" onclick="backToHome()">← العودة للصفحة الرئيسية</button></div>
+<footer style="background-color:#b48e53; color:#2f2a1e; padding:10px 0; text-align:center; 
+font-family:'Amiri', serif; font-size:16px; font-weight:bold; position:fixed; bottom:0; left:0; width:100%; z-index:999;">
+  منصة سرد التراث © 2025 | فريق جامعة البلقاء التطبيقية
+</footer>
+<script>
+function normalizeArabic(text) {
+  return text.replace(/[\u064B-\u065F\u0670]/g, '') // remove diacritics
+             .replace(/أ|إ|آ/g, 'ا')
+             .replace(/ى/g, 'ي')
+             .replace(/ؤ/g, 'و')
+             .replace(/ئ/g, 'ي')
+             .replace(/ة/g, 'ه')
+             .toLowerCase();
+}
+
+    // عناصر التراث المضمنة
+    const embeddedHeritageItems = [
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "مدينة البتراء، عاصمة الأنباط.",
+        "content_en": "Petra, the capital of the Nabataeans.",
+        "image": "https://source.unsplash.com/800x600/?petra-jordan"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "قلعة الكرك التاريخية.",
+        "content_en": "Karak Castle, historic Crusader stronghold.",
+        "image": "https://source.unsplash.com/800x600/?karak-castle"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "مهرجان جرش للثقافة والفنون.",
+        "content_en": "Jerash Festival of Culture and Arts.",
+        "image": "https://source.unsplash.com/800x600/?jerash-festival"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "فسيفساء مادبا البيزنطية.",
+        "content_en": "The Byzantine mosaics of Madaba.",
+        "image": "https://source.unsplash.com/800x600/?madaba-mosaic"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "المنسف كطبق وطني.",
+        "content_en": "Mansaf, the national dish.",
+        "image": "https://source.unsplash.com/800x600/?mansaf"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الأغاني الشعبية الأردنية.",
+        "content_en": "Jordanian folk songs.",
+        "image": "https://source.unsplash.com/800x600/?folk-music"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الزيّ التقليدي المطرّز.",
+        "content_en": "Traditional embroidered clothing.",
+        "image": "https://source.unsplash.com/800x600/?traditional-clothing"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الخط العربي والزخرفة في المساجد.",
+        "content_en": "Arabic calligraphy and mosque ornamentation.",
+        "image": "https://source.unsplash.com/800x600/?arabic-calligraphy"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "صناعة الفخار في مادبا.",
+        "content_en": "Pottery craft in Madaba.",
+        "image": "https://source.unsplash.com/800x600/?pottery"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "عادات الضيافة البدوية.",
+        "content_en": "Bedouin hospitality traditions.",
+        "image": "https://source.unsplash.com/800x600/?bedouin-hospitality"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الرقصات الشعبية والحداء.",
+        "content_en": "Traditional dances and chants.",
+        "image": "https://source.unsplash.com/800x600/?folk-dance"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الأسواق التقليدية في عمان.",
+        "content_en": "Traditional markets in Amman.",
+        "image": "https://source.unsplash.com/800x600/?amman-market"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "حرفة صناعة السجاد البدوي.",
+        "content_en": "Bedouin carpet weaving.",
+        "image": "https://source.unsplash.com/800x600/?carpet-weaving"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "القصص والأساطير المحلية.",
+        "content_en": "Local stories and legends.",
+        "image": "https://source.unsplash.com/800x600/?local-legends"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "العمارة الحجرية في السلط.",
+        "content_en": "Stone architecture of Salt.",
+        "image": "https://source.unsplash.com/800x600/?salt-architecture"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "قهوة عربية وطقوسها.",
+        "content_en": "Arabic coffee and its rituals.",
+        "image": "https://source.unsplash.com/800x600/?arabic-coffee"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الموسيقى النبطية.",
+        "content_en": "Nabati music tradition.",
+        "image": "https://source.unsplash.com/800x600/?nabati-music"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "المنحوتات والنقوش الأثرية.",
+        "content_en": "Ancient carvings and inscriptions.",
+        "image": "https://source.unsplash.com/800x600/?ancient-inscriptions"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "صناعة النحت على الخشب.",
+        "content_en": "Wood carving crafts.",
+        "image": "https://source.unsplash.com/800x600/?wood-carving"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "المطبخ الأردني التقليدي المتنوع.",
+        "content_en": "Diverse traditional Jordanian cuisine.",
+        "image": "https://source.unsplash.com/800x600/?jordan-cuisine"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الحرف النحاسية التقليدية.",
+        "content_en": "Traditional copper crafts.",
+        "image": "https://source.unsplash.com/800x600/?copper-work"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الألعاب الشعبية القديمة.",
+        "content_en": "Old traditional games.",
+        "image": "https://source.unsplash.com/800x600/?traditional-games"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الشعر النبطي والأدب الشعبي.",
+        "content_en": "Nabati poetry and folk literature.",
+        "image": "https://source.unsplash.com/800x600/?nabati-poetry"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "المناسبات وحفلات الزواج التقليدية.",
+        "content_en": "Traditional weddings and ceremonies.",
+        "image": "https://source.unsplash.com/800x600/?traditional-weddings"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "المساجد التاريخية مثل المسجد الحسيني.",
+        "content_en": "Historic mosques such as Al-Husseini Mosque.",
+        "image": "https://source.unsplash.com/800x600/?alhusseini-mosque"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "قوافل التجارة القديمة.",
+        "content_en": "Historic caravan trade routes.",
+        "image": "https://source.unsplash.com/800x600/?caravan-routes"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "فن الجداريات الشعبية.",
+        "content_en": "Popular mural art.",
+        "image": "https://source.unsplash.com/800x600/?mural-art"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الأدوات الزراعية التقليدية.",
+        "content_en": "Traditional farming tools.",
+        "image": "https://source.unsplash.com/800x600/?farming-tools"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الطراز المعماري الأموي في القصور الصحراوية.",
+        "content_en": "Umayyad desert palaces architecture.",
+        "image": "https://source.unsplash.com/800x600/?umayyad-palace"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "ألعاب الصحراء وسباقات الهجن.",
+        "content_en": "Desert games and camel races.",
+        "image": "https://source.unsplash.com/800x600/?camel-racing"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الطواشي الشعبية والمناسبات.",
+        "content_en": "Folk processions and events.",
+        "image": "https://source.unsplash.com/800x600/?folk-procession"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الزخارف الإسلامية في المواقع الأثرية.",
+        "content_en": "Islamic ornamentation in archaeological sites.",
+        "image": "https://source.unsplash.com/800x600/?islamic-ornament"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الخطاطون المحليون.",
+        "content_en": "Local calligraphers.",
+        "image": "https://source.unsplash.com/800x600/?calligraphers"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "حرفة صنع الأبواب الخشبية المنقوشة.",
+        "content_en": "Carved wooden doors craft.",
+        "image": "https://source.unsplash.com/800x600/?wooden-doors"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الملابس الحِرِفية التقليدية.",
+        "content_en": "Traditional artisan garments.",
+        "image": "https://source.unsplash.com/800x600/?artisan-garments"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "مأثورات الحرب والتاريخ.",
+        "content_en": "War legacies and historic narratives.",
+        "image": "https://source.unsplash.com/800x600/?historic-legends"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "المنتجات الجلدية التقليدية.",
+        "content_en": "Traditional leather goods.",
+        "image": "https://source.unsplash.com/800x600/?leather-work"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الأساطير المرتبطة بالمواقع الأثرية.",
+        "content_en": "Myths associated with archaeological sites.",
+        "image": "https://source.unsplash.com/800x600/?site-myths"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "حرف التطريز اليدوي.",
+        "content_en": "Hand embroidery crafts.",
+        "image": "https://source.unsplash.com/800x600/?hand-embroidery"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "المتاحف المحلية ومجموعاتها.",
+        "content_en": "Local museums and collections.",
+        "image": "https://source.unsplash.com/800x600/?local-museums"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "أدوات الطهي التقليدية مثل الطاجن.",
+        "content_en": "Traditional cooking tools like tagine.",
+        "image": "https://source.unsplash.com/800x600/?cooking-tools"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الاحتفالات الموسمية والطقوس.",
+        "content_en": "Seasonal celebrations and rituals.",
+        "image": "https://source.unsplash.com/800x600/?seasonal-rituals"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الأغاني البحرية في العقبة.",
+        "content_en": "Seafaring songs of Aqaba.",
+        "image": "https://source.unsplash.com/800x600/?aqaba-songs"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "الحرف اليدوية في الكرك.",
+        "content_en": "Handicrafts in Karak.",
+        "image": "https://source.unsplash.com/800x600/?karak-handicraft"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "تقاليد الصيد البسيطة.",
+        "content_en": "Traditional simple fishing practices.",
+        "image": "https://source.unsplash.com/800x600/?fishing-traditions"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "غير ملموس",
+        "content_ar": "الكتاتيب والتعليم القديم.",
+        "content_en": "Kuttab and old-style education.",
+        "image": "https://source.unsplash.com/800x600/?kuttab-education"
+      },
+      {
+        "type": "ثقافي",
+        "tangible": "ملموس",
+        "content_ar": "مهن قديمة مثل حدادة التقليدية.",
+        "content_en": "Old professions like traditional blacksmithing.",
+        "image": "https://source.unsplash.com/800x600/?blacksmithing"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "وادي رم، صحراء القمر.",
+        "content_en": "Wadi Rum, the valley of the moon.",
+        "image": "https://source.unsplash.com/800x600/?wadi-rum"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "البحر الميت، أخفض نقطة على سطح الأرض.",
+        "content_en": "The Dead Sea, lowest point on Earth's surface.",
+        "image": "https://source.unsplash.com/800x600/?dead-sea"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "محمية ضانا للتنوع الحيوي.",
+        "content_en": "Dana Biosphere Reserve.",
+        "image": "https://source.unsplash.com/800x600/?dana-reserve"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "غابات عجلون الكثيفة.",
+        "content_en": "Ajloun's dense forests.",
+        "image": "https://source.unsplash.com/800x600/?ajloun-forest"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "شلالات ماعين الحارة.",
+        "content_en": "Ma'in Hot Springs and waterfalls.",
+        "image": "https://source.unsplash.com/800x600/?main-hot-springs"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "منتزهات جبلية في الكرك.",
+        "content_en": "Mountain parks in Karak region.",
+        "image": "https://source.unsplash.com/800x600/?karak-mountains"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المرتفعات والوديان في الطفيلة.",
+        "content_en": "Highlands and valleys in Tafila.",
+        "image": "https://source.unsplash.com/800x600/?tafila-valleys"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "محمية الأزرق المائية للطيور.",
+        "content_en": "Azraq Wetland Reserve for migratory birds.",
+        "image": "https://source.unsplash.com/800x600/?azraq-wetlands"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "سواحل العقبة والشعاب المرجانية.",
+        "content_en": "Aqaba coasts and coral reefs.",
+        "image": "https://source.unsplash.com/800x600/?aqaba-reef"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "جبال شراه والمناظر الطبيعية.",
+        "content_en": "Sharah Mountains and landscapes.",
+        "image": "https://source.unsplash.com/800x600/?sharah-mountains"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الينابيع المعدنية في الحمة.",
+        "content_en": "Hammamat mineral springs.",
+        "image": "https://source.unsplash.com/800x600/?hammamat-springs"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "وادي الموجب وشلالاته.",
+        "content_en": "Wadi Mujib and its waterfalls.",
+        "image": "https://source.unsplash.com/800x600/?wadi-mujib"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "السهول الزراعية في الأغوار.",
+        "content_en": "The Jordan Valley agricultural plains.",
+        "image": "https://source.unsplash.com/800x600/?jordan-valley"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "أشجار الزيتون المعمرة.",
+        "content_en": "Ancient olive trees.",
+        "image": "https://source.unsplash.com/800x600/?olive-tree"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الطيور المهاجرة فوق الأزرق.",
+        "content_en": "Migratory birds over Azraq.",
+        "image": "https://source.unsplash.com/800x600/?migratory-birds"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الكهوف الطبيعية في فينان.",
+        "content_en": "Fennan natural caves.",
+        "image": "https://source.unsplash.com/800x600/?finnan-caves"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المناظر البانورامية من جبل نيبو.",
+        "content_en": "Panoramic views from Mount Nebo.",
+        "image": "https://source.unsplash.com/800x600/?mount-nebo"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الأنهار الموسمية في الربيع.",
+        "content_en": "Seasonal rivers in spring.",
+        "image": "https://source.unsplash.com/800x600/?spring-rivers"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "حقول الزهور البرية في الربيع.",
+        "content_en": "Wildflower fields in spring.",
+        "image": "https://source.unsplash.com/800x600/?wildflowers"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المراعي الطبيعية للغزلان.",
+        "content_en": "Natural grazing lands for gazelles.",
+        "image": "https://source.unsplash.com/800x600/?gazelle-habitat"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الرمال والصخور الملونة في رم.",
+        "content_en": "Colored sands and rocks in Wadi Rum.",
+        "image": "https://source.unsplash.com/800x600/?wadi-rum-rocks"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الشواطئ الرملية في العقبة.",
+        "content_en": "Sandy beaches in Aqaba.",
+        "image": "https://source.unsplash.com/800x600/?aqaba-beach"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المناظر الليلية لسماء الصحراء.",
+        "content_en": "Desert night skies and stargazing.",
+        "image": "https://source.unsplash.com/800x600/?desert-night-sky"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الينابيع الحارة والحمامات الطبيعية.",
+        "content_en": "Hot springs and natural baths.",
+        "image": "https://source.unsplash.com/800x600/?hot-springs"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الجبال الصخرية وممرات المشي.",
+        "content_en": "Rocky mountains and hiking trails.",
+        "image": "https://source.unsplash.com/800x600/?hiking-trails"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المرتفعات الخضراء في مأدبا.",
+        "content_en": "Green highlands of Madaba.",
+        "image": "https://source.unsplash.com/800x600/?madaba-hills"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الغابات المختلطة في الشمال.",
+        "content_en": "Mixed forests in northern Jordan.",
+        "image": "https://source.unsplash.com/800x600/?northern-forests"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المحميات الطبيعية المنتشرة بالأردن.",
+        "content_en": "Jordan's dispersed nature reserves.",
+        "image": "https://source.unsplash.com/800x600/?nature-reserves"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الشلالات الموسمية في الجبال.",
+        "content_en": "Seasonal waterfalls in the hills.",
+        "image": "https://source.unsplash.com/800x600/?seasonal-waterfalls"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "التنوع النباتي في المناطق الجبلية.",
+        "content_en": "Plant diversity in mountainous areas.",
+        "image": "https://source.unsplash.com/800x600/?plant-diversity"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الأودية المدهشة في البادية.",
+        "content_en": "Stunning wadis in the Badia.",
+        "image": "https://source.unsplash.com/800x600/?badia-wadis"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المرتفعات المطلة على الأغوار.",
+        "content_en": "Highlands overlooking the Jordan Valley.",
+        "image": "https://source.unsplash.com/800x600/?overlook-valley"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الطبيعة البركانية القديمة في بعض المناطق.",
+        "content_en": "Ancient volcanic features in some areas.",
+        "image": "https://source.unsplash.com/800x600/?volcanic-rocks"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المناظر الخلابة على طول الطرق الصحراوية.",
+        "content_en": "Scenic views along desert roads.",
+        "image": "https://source.unsplash.com/800x600/?desert-roads"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المرجان والحياة البحرية في خليج العقبة.",
+        "content_en": "Corals and marine life in Gulf of Aqaba.",
+        "image": "https://source.unsplash.com/800x600/?aqaba-coral"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الأشجار المثمرة في المناطق الزراعية.",
+        "content_en": "Fruit trees in agricultural areas.",
+        "image": "https://source.unsplash.com/800x600/?fruit-trees"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المروج المتفتحة في الربيع.",
+        "content_en": "Blossoming meadows in spring.",
+        "image": "https://source.unsplash.com/800x600/?blossoming-meadows"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "مواطن الوعول والماعز البري.",
+        "content_en": "Habitats of ibex and wild goats.",
+        "image": "https://source.unsplash.com/800x600/?ibex-habitat"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "تكوينات الصخور الفريدة في بعض المواقع.",
+        "content_en": "Unique rock formations in certain sites.",
+        "image": "https://source.unsplash.com/800x600/?rock-formations"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الأنهار الجافة التي تتحول في الشتاء.",
+        "content_en": "Dry riverbeds that flow in winter.",
+        "image": "https://source.unsplash.com/800x600/?wadi-river"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "النباتات الطبية التقليدية.",
+        "content_en": "Traditional medicinal plants.",
+        "image": "https://source.unsplash.com/800x600/?medicinal-plants"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الجبال المطلة على البحر الميت.",
+        "content_en": "Mountains overlooking the Dead Sea.",
+        "image": "https://source.unsplash.com/800x600/?dead-sea-mountains"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المساحات البرية الواسعة في الصحراء.",
+        "content_en": "Vast wilderness areas in the desert.",
+        "image": "https://source.unsplash.com/800x600/?desert-wilderness"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "الشعاب المرجانية ونباتاتها البحرية.",
+        "content_en": "Coral reefs and marine vegetation.",
+        "image": "https://source.unsplash.com/800x600/?coral-reef-plants"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المواقع الطبيعية للتخييم والرحلات.",
+        "content_en": "Natural camping and trekking spots.",
+        "image": "https://source.unsplash.com/800x600/?camping-spots"
+      },
+      {
+        "type": "طبيعي",
+        "tangible": "",
+        "content_ar": "المنحدرات الصخرية وسقوط الصخور.",
+        "content_en": "Rocky cliffs and rockfalls.",
+        "image": "https://source.unsplash.com/800x600/?rock-cliffs"
+      }
+    ];
+
+    // عناصر DOM
+    const loginPage = document.getElementById('login-page');
+    const mainPage = document.getElementById('main-page');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginUsername = document.getElementById('loginUsername');
+    const loginPassword = document.getElementById('loginPassword');
+    const regUsername = document.getElementById('regUsername');
+    const regEmail = document.getElementById('regEmail');
+    const regPassword = document.getElementById('regPassword');
+    const confirmPassword = document.getElementById('confirmPassword');
+
+    // عناصر نظام التراث
+    const heritageTypes = document.querySelectorAll('#heritage-types .icon-box');
+    const heritageSection = document.getElementById('heritageSection');
+    const heritageSectionTitle = document.getElementById('heritageSectionTitle');
+    const heritageForm = document.getElementById('heritageForm');
+    const heritageContent = document.getElementById('heritage-content');
+    const heritagePostsContainer = document.getElementById('heritagePosts');
+    const embeddedHeritageGrid = document.getElementById('embeddedHeritageGrid');
+
+    // حالة النموذج: true = تسجيل دخول، false = إنشاء حساب
+    let currentHeritageType = null; // إما "طبيعي" أو "ثقافي"
+
+    // التبويبات في الهيدر
+    const tabs = {
+      home: document.getElementById('tab-home'),
+      about: document.getElementById('tab-about'),
+      contact: document.getElementById('tab-contact')
+    };
+
+    // محتويات التبويبات
+    const aboutSection = document.getElementById('about');
+    const contactSection = document.getElementById('contact');
+
+    // أقسام التفاصيل في الشريط الجانبي
+    const detailsSections = {
+      heritageSimulation: document.getElementById('heritage-simulation-screen'),
+      
+      audioVideo: document.getElementById('audioVideo'),
+      write: document.getElementById('write'),
+      groupPost: document.getElementById('groupPost'),
+      volunteering: document.getElementById('volunteering'),
+      map: document.getElementById('map'),
+      heritageSite: document.getElementById('heritageSite')
+    };
+
+    // عرض نموذج التسجيل
+    function showRegister() {
+      loginForm.classList.add('hidden');
+      registerForm.classList.remove('hidden');
+    }
+
+    // عرض نموذج تسجيل الدخول
+    function showLogin() {
+      registerForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+    }
+
+    // إنشاء حساب جديد
+    function handleRegister() {
+      const username = regUsername.value.trim();
+      const email = regEmail.value.trim();
+      const password = regPassword.value.trim();
+      const confirmPass = confirmPassword.value.trim();
+
+      if (!username || !email || !password || !confirmPass) {
+        alert('يرجى ملء جميع الحقول');
+        return;
+      }
+
+      if (password !== confirmPass) {
+        alert('كلمة المرور وتأكيدها غير متطابقين');
+        return;
+      }
+
+      // حفظ المستخدم الجديد
+      let users = JSON.parse(localStorage.getItem('heritageUsers')) || {};
+      if (users[username]) {
+        alert('اسم المستخدم موجود مسبقاً، يرجى اختيار اسم آخر.');
+        return;
+      }
+      
+      users[username] = { password, email };
+      localStorage.setItem('heritageUsers', JSON.stringify(users));
+      alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+      showLogin();
+      regUsername.value = '';
+      regEmail.value = '';
+      regPassword.value = '';
+      confirmPassword.value = '';
+    }
+
+    // تسجيل الدخول
+    function handleLogin() {
+      const username = loginUsername.value.trim();
+      const password = loginPassword.value.trim();
+
+      if (!username || !password) {
+        alert('يرجى إدخال اسم المستخدم وكلمة المرور');
+        return;
+      }
+
+      // التحقق من المستخدمين
+      const users = JSON.parse(localStorage.getItem('heritageUsers')) || {};
+      if (users[username] && users[username].password === password) {
+        alert(`مرحباً، ${username}! تم تسجيل الدخول.`);
+        showMainPage();
+      } else {
+    if (newsTicker) newsTicker.style.display = 'none';
+        alert('اسم المستخدم أو كلمة المرور غير صحيحة.');
+      }
+    }
+
+    // عرض الصفحة الرئيسية
+    function showMainPage() {
+      loginPage.style.display = 'none';
+      mainPage.style.display = 'block';
+      loadPosts();  // تحميل المنشورات المخزنة
+    }
+
+    // تخطي تسجيل الدخول
+    function skipLogin() {
+      showMainPage();
+    }
+
+    // تسجيل خروج
+    function handleLogout() {
+      if (confirm('هل تريد تسجيل الخروج؟')) {
+        mainPage.style.display = 'none';
+        loginPage.style.display = 'flex';
+        loginUsername.value = '';
+        loginPassword.value = '';
+        showLogin();
+      }
+    }
+
+    // عرض تبويب معين في الهيدر
+    
+
+// نظام شريط الأخبار - 3 صناديق - تبديل كل 5 ثواني
+(function() {
+  // بيانات الأخبار
+  const newsItems = [
+    {
+      text: "📢 انطلاق مهرجان جرش للثقافة والفنون",
+      image: "https://upload.wikimedia.org/wikipedia/commons/8/8d/Jerash_Festival_Opening.jpg",
+      fallback: "https://images.pexels.com/photos/167404/pexels-photo-167404.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    },
+    {
+      text: "🎶 مهرجان Medaina في البتراء — استمر بين 21–26 مايو 2025 في البتراء ووادي رم",
+      image: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Petra_Jordan.jpg",
+      fallback: "https://images.pexels.com/photos/208739/pexels-photo-208739.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    },
+    {
+      text: "🏛 إدراج أم الجمال في قائمة التراث العالمي — 28 يوليو 2024",
+      image: "https://upload.wikimedia.org/wikipedia/commons/4/4d/Umm_al-Jimal_ruins.jpg",
+      fallback: "https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    }
+  ];
+
+  // عناصر DOM
+  const container = document.getElementById('news-container');
+  const tickerEl  = document.getElementById('news-ticker');
+  if (!container || !tickerEl) return;
+
+  // دالة لتطبيق صورة مع fallback
+  function applyImageWithFallback(imgEl, src, fallback) {
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      imgEl.src = fallback;
+    };
+    imgEl.src = src;
+  }
+
+  let startIndex = 0;
+
+  function renderNews() {
+    const cards = container.querySelectorAll('.news-card');
+    for (let i = 0; i < cards.length; i++) {
+      const item = newsItems[(startIndex + i) % newsItems.length];
+      const img  = cards[i].querySelector('img');
+      const text = cards[i].querySelector('.news-text');
+      applyImageWithFallback(img, item.image, item.fallback);
+      text.textContent = item.text;
+    }
+  }
+
+  function nextNews() {
+    startIndex = (startIndex + 1) % newsItems.length;
+    renderNews();
+  }
+
+  // تشغيل أولي + مؤقت 5 ثوانٍ
+  renderNews();
+  if (window.__newsTickerInterval) clearInterval(window.__newsTickerInterval);
+  window.__newsTickerInterval = setInterval(nextNews, 5000);
+})();
+const newsTicker = document.getElementById('news-ticker');
+const newsHeader = document.querySelector('.news-header');
+function showTab(tab) {
+      // إزالة تفعيل الكل
+      Object.values(tabs).forEach(btn => btn.classList.remove('active'));
+      
+      // إخفاء جميع الأقسام
+      aboutSection.style.display = 'none';
+      contactSection.style.display = 'none';
+      heritageSection.style.display = 'none';
+      Object.values(detailsSections).forEach(sec => sec.style.display = 'none');
+      
+      // إظهار القسم المطلوب
+      if (tab === 'home') {
+        if (newsHeader) newsHeader.style.display = 'block';
+    if (newsTicker) newsTicker.style.display = 'block';
+    newsTicker.style.display = 'block';
+        document.getElementById('heritage-types').classList.remove('hidden');
+      } else if (tab === 'about') {
+        if (newsHeader) newsHeader.style.display = 'none';
+    if (newsTicker) newsTicker.style.display = 'none';
+    newsTicker.style.display = 'none';
+        aboutSection.style.display = 'block';
+        document.getElementById('heritage-types').classList.add('hidden');
+      } else if (tab === 'contact') {
+        if (newsHeader) newsHeader.style.display = 'none';
+    if (newsTicker) newsTicker.style.display = 'none';
+    newsTicker.style.display = 'none';
+        contactSection.style.display = 'block';
+        document.getElementById('heritage-types').classList.add('hidden');
+      }
+      
+      tabs[tab].classList.add('active');
+    }
+
+    // العودة إلى الصفحة الرئيسية
+    function backToHome() {
+      // إخفاء قسم التراث
+      heritageSection.style.display = 'none';
+      // إظهار خيارات التراث
+      document.getElementById('heritage-types').classList.remove('hidden');
+      // تفعيل تبويب الصفحة الرئيسية
+      showTab('home');
+    }
+
+    // عرض تفاصيل الشريط الجانبي وإخفاء الباقي
+    function showDetail(id) {
+      if (newsHeader) newsHeader.style.display = 'none';
+      if (newsTicker) newsTicker.style.display = 'none';
+      // إخفاء جميع الأقسام الجانبية
+      Object.values(detailsSections).forEach(sec => sec.style.display = 'none');
+      
+      // إخفاء قسمي "من نحن" و"التواصل الاجتماعي"
+      aboutSection.style.display = 'none';
+      contactSection.style.display = 'none';
+      
+      // تفعيل تبويب الصفحة الرئيسية
+      Object.values(tabs).forEach(btn => btn.classList.remove('active'));
+      tabs['home'].classList.add('active');
+      
+      // إظهار القسم المطلوب من الشريط الجانبي
+      detailsSections[id].style.display = 'block';
+      heritageSection.style.display = 'none';
+    }
+
+    // التعامل مع نشر المنشورات الجماعية
+    function submitPost(event) {
+      event.preventDefault();
+      const textarea = document.getElementById('group-post-content');
+      const content = textarea.value.trim();
+
+      if (!content) {
+        alert('يرجى كتابة محتوى المنشور.');
+        return;
+      }
+
+      const post = {
+        content: content,
+        timestamp: new Date().toISOString()
+      };
+
+      savePost(post);
+      appendPost(post);
+
+      textarea.value = '';
+    }
+
+    // حفظ منشور في localStorage
+    function savePost(post) {
+      let posts = JSON.parse(localStorage.getItem('heritagePosts')) || [];
+      posts.unshift(post); // نضيف في بداية القائمة
+      localStorage.setItem('heritagePosts', JSON.stringify(posts));
+    }
+
+    // تحميل المنشورات من localStorage
+    function loadPosts() {
+      const postFeed = document.getElementById('post-feed');
+      postFeed.innerHTML = '';
+      const posts = JSON.parse(localStorage.getItem('heritagePosts')) || [];
+
+      posts.forEach(post => {
+        appendPost(post);
+      });
+    }
+
+    // عرض منشور في الواجهة
+    function appendPost(post) {
+      const postFeed = document.getElementById('post-feed');
+
+      const postDiv = document.createElement('div');
+      postDiv.classList.add('post');
+
+      const meta = document.createElement('div');
+      meta.classList.add('meta');
+      const date = new Date(post.timestamp);
+      meta.textContent = `نُشر في ${date.toLocaleDateString('ar-EG')} ${date.toLocaleTimeString('ar-EG')}`;
+
+      const content = document.createElement('div');
+      content.classList.add('content');
+      content.textContent = post.content;
+
+      postDiv.appendChild(meta);
+      postDiv.appendChild(content);
+
+      postFeed.appendChild(postDiv);
+    }
+
+    // دالة لإظهار قسم إضافة التراث وتحديد النوع
+    heritageTypes.forEach(box => {
+      box.addEventListener('click', () => {
+        currentHeritageType = box.getAttribute('data-type');
+        heritageSectionTitle.textContent = `إضافة تراث ${currentHeritageType}`;
+        heritageSection.style.display = 'block';
+        // إخفاء خيارات التراث
+        document.getElementById('heritage-types').classList.add('hidden');
+        // إخفاء بقية التفاصيل الجانبية
+        Object.values(detailsSections).forEach(sec => sec.style.display = 'none');
+        loadHeritagePosts();
+        displayEmbeddedHeritage(currentHeritageType);
+      });
+    });
+
+    // عرض عناصر التراث المضمنة حسب النوع
+   function displayEmbeddedHeritage(type) {
+  embeddedHeritageGrid.innerHTML = '';
+  
+  const filteredItems = embeddedHeritageItems.filter(item => item.type === type);
+  
+  if (filteredItems.length === 0) {
+    embeddedHeritageGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;">لا توجد عناصر تراثية مسجلة حتى الآن.</p>';
+    return;
+  }
+  
+  filteredItems.forEach(item => {
+    const heritageItem = document.createElement('div');
+    heritageItem.classList.add('heritage-item');
+    
+    // صورة التراث
+    const imageContainer = document.createElement('div');
+    imageContainer.classList.add('heritage-image-container');
+    
+    const image = document.createElement('img');
+    image.classList.add('heritage-image');
+    image.src = item.image;
+    image.alt = item.content_ar;
+    image.loading = 'lazy'; // تحميل متأخر للصور
+    
+    // معالج خطأ الصورة
+    image.onerror = function() {
+      this.src = 'https://via.placeholder.com/300x200.png?text=صورة+غير+متوفرة';
+      this.alt = 'صورة بديلة';
+    };
+    
+    imageContainer.appendChild(image);
+    
+    // محتوى التراث
+    const content = document.createElement('div');
+    content.classList.add('heritage-content');
+    
+    const title = document.createElement('h4');
+    title.textContent = item.content_ar;
+    
+    const description = document.createElement('p');
+    description.textContent = item.content_en;
+    
+    const badge = document.createElement('span');
+    badge.classList.add('heritage-badge');
+    badge.textContent = item.tangible;
+    
+    content.appendChild(title);
+    content.appendChild(description);
+    content.appendChild(badge);
+    
+    // تجميع العناصر
+    heritageItem.appendChild(imageContainer);
+    heritageItem.appendChild(content);
+    
+    embeddedHeritageGrid.appendChild(heritageItem);
+  });
+}
+
+    // حفظ التراث الجديد
+    function submitHeritage(event) {
+      event.preventDefault();
+      const content = heritageContent.value.trim();
+      const fileInput = document.getElementById('heritage-media');
+      const file = fileInput.files[0];
+
+      if (!content) {
+        alert('يرجى كتابة وصف التراث.');
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const newEntry = {
+          type: currentHeritageType,
+          content: content,
+          media: file ? e.target.result : null,
+          mediaType: file ? file.type : null,
+          timestamp: new Date().toISOString()
+        };
+
+        saveHeritagePost(newEntry);
+        heritageContent.value = '';
+        fileInput.value = '';
+        loadHeritagePosts();
+      };
+
+      if (file) {
+        reader.readAsDataURL(file);
+      } else {
+    if (newsTicker) newsTicker.style.display = 'none';
+        // لا يوجد ملف، فقط النص
+        reader.onload();
+      }
+    }
+
+    // حفظ في localStorage
+    function saveHeritagePost(entry) {
+      let allHeritagePosts = JSON.parse(localStorage.getItem('heritageEntries')) || [];
+      allHeritagePosts.unshift(entry);
+      localStorage.setItem('heritageEntries', JSON.stringify(allHeritagePosts));
+    }
+
+    // تحميل وعرض المنشورات حسب النوع الحالي
+    function loadHeritagePosts() {
+      heritagePostsContainer.innerHTML = '';
+      let allHeritagePosts = JSON.parse(localStorage.getItem('heritageEntries')) || [];
+
+      // تصفية المنشورات حسب النوع
+      const filteredPosts = allHeritagePosts.filter(post => post.type === currentHeritageType);
+
+      if (filteredPosts.length === 0) {
+        heritagePostsContainer.innerHTML = '<p>لا توجد منشورات حتى الآن.</p>';
+        return;
+      }
+
+      filteredPosts.forEach(post => {
+        const postDiv = document.createElement('div');
+        postDiv.classList.add('post');
+
+        const meta = document.createElement('div');
+        meta.classList.add('meta');
+        const date = new Date(post.timestamp);
+        meta.textContent = `نُشر في ${date.toLocaleDateString('ar-EG')} ${date.toLocaleTimeString('ar-EG')}`;
+
+        const content = document.createElement('div');
+        content.classList.add('content');
+        content.textContent = post.content;
+
+        postDiv.appendChild(meta);
+        postDiv.appendChild(content);
+
+        // عرض الوسائط إن وجدت
+        if (post.media) {
+          let mediaElement;
+          if (post.mediaType.startsWith('image/')) {
+            mediaElement = document.createElement('img');
+            mediaElement.src = post.media;
+            mediaElement.style.maxWidth = '100%';
+            mediaElement.style.marginTop = '10px';
+            mediaElement.style.borderRadius = '10px';
+          } else if (post.mediaType.startsWith('video/')) {
+            mediaElement = document.createElement('video');
+            mediaElement.src = post.media;
+            mediaElement.controls = true;
+            mediaElement.style.maxWidth = '100%';
+            mediaElement.style.marginTop = '10px';
+            mediaElement.style.borderRadius = '10px';
+          }
+
+          if (mediaElement) {
+            postDiv.appendChild(mediaElement);
+          }
+        }
+
+        heritagePostsContainer.appendChild(postDiv);
+      });
+    }
+
+
+    // --- وظائف قسم الكتابة التراثية ---
+    function submitWrite(event) {
+      event.preventDefault();
+      const type = document.getElementById('write-type').value;
+      const text = document.getElementById('write-text').value.trim();
+      if (!type) {
+        alert('الرجاء اختيار نوع الكتابة.');
+        return;
+      }
+      if (!text) {
+        alert('الرجاء كتابة نص.');
+        return;
+      }
+      const post = {
+        type: type,
+        text: text,
+        timestamp: new Date().toISOString()
+      };
+      saveWritingPost(post);
+      appendWritingPost(post);
+      // مسح الحقول
+      document.getElementById('write-text').value = '';
+      document.getElementById('write-type').value = '';
+    }
+
+    function saveWritingPost(post) {
+      const key = 'heritageWrites';
+      let arr = JSON.parse(localStorage.getItem(key)) || [];
+      arr.unshift(post);
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+
+    function loadWritingPosts() {
+      const feed = document.getElementById('write-feed');
+      if (!feed) return;
+      feed.innerHTML = '';
+      const arr = JSON.parse(localStorage.getItem('heritageWrites')) || [];
+      if (arr.length === 0) {
+        feed.innerHTML = '<p>لا توجد كتابات حتى الآن.</p>';
+        return;
+      }
+      arr.forEach(p => appendWritingPost(p));
+    }
+
+    function appendWritingPost(post) {
+      const feed = document.getElementById('write-feed');
+      const postDiv = document.createElement('div');
+      postDiv.classList.add('post');
+
+      const meta = document.createElement('div');
+      meta.classList.add('meta');
+      const date = new Date(post.timestamp);
+      meta.textContent = `${post.type} — نُشر في ${date.toLocaleDateString('ar-EG')} ${date.toLocaleTimeString('ar-EG')}`;
+
+      const content = document.createElement('div');
+      content.classList.add('content');
+      content.textContent = post.text;
+
+      postDiv.appendChild(meta);
+      postDiv.appendChild(content);
+
+      feed.appendChild(postDiv);
+    }
+
+    // عند فتح أي تفاصيل جانب، نريد تحميل كتابات إذا كان القسم هو 'write'
+    const originalShowDetail = showDetail;
+    showDetail = function(id) {
+      originalShowDetail(id);
+      if (id === 'write') {
+        loadWritingPosts();
+      }
+    };
+
+    // إظهار الصفحة الرئيسية كبداية
+    showTab('home');
+  
+// Close ai-panel
+document.querySelectorAll('.ai-panel-close-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const panel = document.getElementById('ai-panel');
+    if (panel) panel.style.display = 'none';
+  });
+});
+
+// Global click listener to close ai-panel/raawi
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.ai-panel-close-btn, .raawi-close-btn');
+  if (!btn) return;
+  const panel = btn.closest('#ai-panel, #raawi');
+  if (panel) panel.style.display = 'none';
+});
+</script>
+<div class="details" id="heritage-simulation" style="display:none;">
+<h3>محاكاة التراث</h3>
+<audio id="petraNarration">
+  <source src="petra_narration.mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+<div style="margin-top: 20px; text-align: center;">
+    <h3 style="color: #a00; font-weight: bold; font-size:20px;">
+        🪧 سيتم تطوير هذه القسم لاحقًا 🪧
+    </h3>
+    <p style="font-size:16px; line-height: 1.6; max-width: 700px; margin: 10px auto;">
+        يهدف إلى تقديم تجربة تفاعلية تُعيد إحياء الموروث الثقافي والطبيعي بأسلوب عصري ممتع،
+        من خلاله سيتمكن الزائر من اكتشاف العادات والتقاليد والحرف القديمة للمكان،
+        عبر محاكاة أو أنشطة تعليمية.
+    </p>
+</div>
+
+<p>قسم محاكاة التراث يهدف إلى تقديم تجربة تفاعلية تُعيد إحياء الموروث الثقافي والطبيعي بأسلوب عصري ممتع.</p>
+</div>
+<!-- زر الراوي الذكي (منبثق) -->
+<div id="ai-launcher">🤖 الراوي</div>
+<!-- نافذة الدردشة -->
+<div id="ai-panel"><button class="ai-panel-close-btn" type="button">×</button>
+<div class="ai-header">
+<select id="ai-city">
+<option value="">اختر المدينة</option>
+<option>عمّان</option><option>الكرك</option><option>السلط</option><option>مأدبا</option>
+<option>إربد</option><option>الطفيلة</option><option>العقبة</option><option>جرش</option>
+<option>عجلون</option><option>معان</option><option>الزرقاء</option><option>المفرق</option>
+</select>
+<select id="ai-style">
+<option>فصحى</option>
+<option>لهجة أردنية</option>
+</select>
+</div>
+<div id="ai-messages"></div>
+<div class="ai-input-area">
+<input id="ai-input" placeholder="اسأل عن التراث"/>
+<button id="ai-send">إرسال</button>
+</div>
+</div>
+<style>
+#ai-launcher {
+  display: none;
+  display: none;
+  position: fixed;
+  bottom: 85px;
+  left: 20px;
+  z-index: 1200;
+  background: #3e2f1c;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  font-weight: bold;
+  transition: background 0.3s;
+}
+#ai-launcher:hover { background: #5a442a; }
+#ai-panel {
+  position: fixed;
+  bottom: 85px;
+  left: 20px;
+  width: 340px;
+  max-width: 90vw;
+  z-index: 1201;
+  background: #fff8e6;
+  border: 2px solid #d6c7a9;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  display: none;
+  flex-direction: column;
+}
+#ai-panel .ai-header {
+  padding: 10px;
+  border-bottom: 1px solid #eadfcb;
+  display: flex;
+  gap: 8px;
+}
+#ai-panel select {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #d6c7a9;
+  border-radius: 8px;
+}
+#ai-messages {
+  height: 260px;
+  overflow: auto;
+  padding: 12px;
+  font-size: 14px;
+}
+.ai-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #eadfcb;
+}
+.ai-input-area input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #d6c7a9;
+  border-radius: 10px;
+}
+.ai-input-area button {
+  padding: 10px 14px;
+  background: #b9985a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+</style>
+<script type="module">
+const launcherBtn = document.getElementById("ai-launcher");
+launcherBtn.style.display = "block";
+</script>
+<script type="module">
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+const auth = getAuth();
+const launcherBtn = document.getElementById("ai-launcher");
+const aiPanel = document.getElementById("ai-panel");
+
+// Hide by default
+launcherBtn.style.display = "none";
+aiPanel.style.display = "none";
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    launcherBtn.style.display = "block";
+  } else {
+    if (newsTicker) newsTicker.style.display = 'none';
+    launcherBtn.style.display = "none";
+    aiPanel.style.display = "none";
+  }
+});
+</script>
+<script type="module">
+// Show launcher unless on login page
+const launcherBtn = document.getElementById("ai-launcher");
+const aiPanel = document.getElementById("ai-panel");
+
+// Hide panel initially
+aiPanel.style.display = "none";
+
+if (!window.location.pathname.toLowerCase().includes("login")) {
+  launcherBtn.style.display = "block";
+}
+
+// Toggle on click
+launcherBtn.addEventListener("click", () => {
+  aiPanel.style.display = aiPanel.style.display === "none" ? "flex" : "none";
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const sendBtn = document.getElementById("ai-send");
+  const inputField = document.getElementById("ai-input");
+  const chatBox = document.getElementById("ai-messages");
+  const citySel = document.getElementById("ai-city");
+  const styleSel = document.getElementById("ai-style");
+
+  function appendMessage(text, who) {
+    const div = document.createElement("div");
+    div.className = who === "user" ? "user-message" : "bot-message";
+    div.style.margin = "6px 8px";
+    div.style.padding = "8px 10px";
+    div.style.borderRadius = "10px";
+    div.style.maxWidth = "95%";
+    if (who === "user") {
+      div.style.background = "#fff";
+      div.style.alignSelf = "flex-end";
+    } else {
+    if (newsTicker) newsTicker.style.display = 'none';
+      div.style.background = "#f1ead8";
+      div.style.alignSelf = "flex-start";
+    }
+    div.textContent = text;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    return div;
+  }
+
+  async function sendMessage(ev) {
+    if (ev) ev.preventDefault();
+
+    const text = (inputField.value || "").trim();
+    if (!text) return;
+
+    appendMessage(text, "user");
+    inputField.value = "";
+
+    const city = citySel ? citySel.value : "";
+    const style = styleSel ? styleSel.value : "فصحى";
+
+    const thinking = appendMessage(" الراوي يفكر", "bot");
+
+    try {
+      const res = await fetch("http://localhost:3000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, city: city, style: style })
+      });
+
+      const data = await res.json();
+      thinking.remove();
+
+      if (!res.ok || !data.choices) {
+    if (text.includes("حرف") && text.includes("السلط")) {
+        thinking.remove();
+        appendMessage("مدينة السلط تشتهر بعدة حرف يدوية مثل صناعة الخشب، التطريز التقليدي، صناعة الفخار، وصياغة الذهب والفضة.", "bot");
+        return;
+    }
+
+        appendMessage("تعذر الحصول على رد من الراوي. تحقق من السيرفر.", "bot");
+        return;
+      }
+
+      const reply = data.choices[0].message.content;
+      appendMessage(reply, "bot");
+    } catch (e) {
+      console.error(e);
+      thinking.remove();
+      
+if (text.includes("حرف") && text.includes("السلط")) {
+    appendMessage("مدينة السلط تشتهر بعدة حرف يدوية مثل صناعة الخشب، التطريز التقليدي، صناعة الفخار، وصياغة الذهب والفضة.", "bot");
+} else {
+appendMessage("حدث خطأ في الاتصال بالسيرفر المحلي.", "bot");
+}
+
+    }
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  inputField.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      sendMessage(e);
+    }
+  });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const section = document.getElementById('audioVideo');
+  if (!section) return;
+
+  const form = section.querySelector('form');
+  const selectType = section.querySelector('#media-type');
+  const fileInput = section.querySelector('#media-file');
+  const descInput = section.querySelector('#media-desc');
+  const list = section.querySelector('#media-list');
+  const USERNAME = 'مستخدم 1';
+
+  // ثابت أيقونات
+  const audioSVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <rect width="24" height="24" fill="#f0f0f0"/>
+      <path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2zM11 19v3h2v-3h-2z" fill="#333"/>
+    </svg>
+  `);
+  const videoIconBW = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <rect width="24" height="24" fill="#fff"/>
+      <path d="M4 4h12v16H4zM16 8l6-4v16l-6-4z" fill="#000"/>
+    </svg>
+  `);
+
+  // بيانات
+  let items = JSON.parse(localStorage.getItem('mediaItems') || '[]');
+
+  function saveAll() {
+    localStorage.setItem('mediaItems', JSON.stringify(items));
+  }
+
+  function clearList() {
+    list.innerHTML = '';
+  }
+
+  function addItemToDOM(item, idx) {
+    const post = document.createElement('div');
+    post.className = 'media-item';
+
+    const header = document.createElement('div');
+    header.style.display = 'flex';
+    header.style.gap = '10px';
+
+    const img = document.createElement('img');
+    img.className = 'media-thumb';
+    img.src = item.thumb;
+    img.alt = item.type;
+    header.appendChild(img);
+
+    const info = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = USERNAME;
+    info.appendChild(title);
+
+    const meta = document.createElement('div');
+    meta.className = 'media-meta';
+    meta.textContent = item.type + ' • ' + item.date;
+    info.appendChild(meta);
+
+    if (item.desc) {
+      const descEl = document.createElement('div');
+      descEl.className = 'media-desc';
+      descEl.textContent = item.desc;
+      info.appendChild(descEl);
+    }
+
+    header.appendChild(info);
+    post.appendChild(header);
+
+    const actions = document.createElement('div');
+    actions.className = 'media-actions';
+
+    const likeBtn = document.createElement('button');
+    likeBtn.textContent = '👍 ' + (item.likes || 0);
+    likeBtn.addEventListener('click', () => {
+      items[idx].likes = (items[idx].likes || 0) + 1;
+      saveAll();
+      renderList();
+    });
+
+    actions.appendChild(likeBtn);
+    post.appendChild(actions);
+
+    // Comments
+    const commentsDiv = document.createElement('div');
+    commentsDiv.className = 'media-comments';
+
+    if (item.comments && item.comments.length) {
+      item.comments.forEach(c => {
+        const cEl = document.createElement('div');
+        cEl.className = 'comment';
+        cEl.textContent = c;
+        commentsDiv.appendChild(cEl);
+      });
+    }
+
+    const commentInput = document.createElement('input');
+    commentInput.type = 'text';
+    commentInput.placeholder = 'أدخل تعليقك...';
+    commentInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && commentInput.value.trim()) {
+        if (!items[idx].comments) items[idx].comments = [];
+        items[idx].comments.push(commentInput.value.trim());
+        saveAll();
+        renderList();
+      }
+    });
+
+    commentsDiv.appendChild(commentInput);
+    post.appendChild(commentsDiv);
+
+    list.appendChild(post);
+  }
+
+  function renderList() {
+    clearList();
+    items.forEach((it, i) => addItemToDOM(it, i));
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const t = selectType.value;
+    const file = fileInput.files[0];
+    const desc = (descInput && descInput.value || '').trim();
+    if (!t || !file) return;
+
+    const date = new Date().toLocaleDateString('ar-EG');
+    const typeText = t === 'audio' ? 'مقطع صوتي' : 'مقطع مرئي';
+    const thumb = t === 'audio' ? audioSVG : videoIconBW;
+
+    const newItem = { type: typeText, date, thumb, desc, likes: 0, comments: [] };
+    items.push(newItem);
+    saveAll();
+    renderList();
+    form.reset();
+  });
+
+  renderList();
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const audio = document.getElementById("petraNarration");
+    const iframe = document.querySelector("#heritage-simulation-screen iframe");
+    if (iframe && audio) {
+        iframe.addEventListener("mouseenter", () => {
+            audio.play().catch(err => {
+                console.log("تشغيل الصوت يتطلب تفاعل المستخدم.");
+            });
+        });
+    }
+});
+</script>
+
+</body>
+</html>
